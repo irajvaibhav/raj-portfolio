@@ -199,11 +199,18 @@ section{position:relative}
 .hs-end h3{font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,54px);letter-spacing:-.04em;line-height:.95}
 .hs-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;height:2px;background:var(--line)}
 .hs-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
+.hs-nav{position:absolute;right:var(--pad);bottom:52px;display:flex;gap:8px;z-index:3}
+.hs-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);display:grid;place-items:center;transition:background .25s,color .25s,opacity .25s}
+.hs-nav button:hover{background:var(--ink);color:var(--paper)}
+.hs-nav button:disabled{opacity:.3;pointer-events:none}
+.hs-nav svg{width:18px;height:18px}
+.hs-track.drag{cursor:grabbing;user-select:none}
+@media (hover:hover){.hs-track{cursor:grab}}
 @media (max-width:760px){
   .hs-sticky{position:static;height:auto;padding:90px 0}
   .hs-track{flex-direction:column;width:auto;transform:none!important}
   .card,.hs-intro,.hs-end{width:100%}
-  .hs-bar{display:none}
+  .hs-bar,.hs-nav{display:none}
 }
 /* project vizzes */
 .v-nexus{background:#111;display:grid;place-items:center}
@@ -591,11 +598,15 @@ section{position:relative}
 
         <div class="hs-end">
           <div class="eyebrow">More</div>
-          <h3>Nine more projects, from hackathon challenges to live apps.</h3>
+          <h3>Nine more projects, from company challenges to live apps.</h3>
           <a class="btn solid magnetic" style="width:fit-content" href="#projects">See all projects ↓</a>
         </div>
       </div>
       <div class="hs-bar"><i id="hsbar"></i></div>
+      <div class="hs-nav" aria-label="Scroll case studies">
+        <button type="button" id="hsPrev" aria-label="Previous card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+        <button type="button" id="hsNext" aria-label="Next card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -971,6 +982,28 @@ const words=$$('.w',at);
 
 /* ---- horizontal work scroll ---- */
 const hs=$('#hscroll'),track=$('#track'),bar=$('#hsbar');let hsOn=false,hsMax=0;
+const hsTop=()=>hs.getBoundingClientRect().top+scrollY;
+function hsGo(y,smooth){const top=hsTop();y=Math.min(top+hsMax,Math.max(top,y));scrollTo({top:y,behavior:smooth&&!RM?'smooth':'auto'})}
+function hsStops(){const pl=parseFloat(getComputedStyle(track).paddingLeft)||0;return [...track.children].map(c=>c.offsetLeft-pl)}
+function hsStep(dir){const cur=scrollY-hsTop();const stops=[...new Set([0,...hsStops().map(s=>Math.round(Math.min(hsMax,Math.max(0,s)))),hsMax])].sort((a,b)=>a-b);
+  const next=dir>0?stops.find(s=>s>cur+4):[...stops].reverse().find(s=>s<cur-4);hsGo(hsTop()+(next??(dir>0?hsMax:0)),true)}
+function hsActive(){const r=hs.getBoundingClientRect();return hsOn&&r.top<=1&&r.bottom>=innerHeight-1}
+/* sideways trackpad swipe + shift-wheel */
+hs.addEventListener('wheel',e=>{if(!hsOn)return;let dx=0;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))dx=e.deltaX;else if(e.shiftKey&&e.deltaY)dx=e.deltaY;
+  if(!dx)return;const cur=scrollY-hsTop();if((dx<0&&cur<=0)||(dx>0&&cur>=hsMax))return;
+  e.preventDefault();if(!hsActive())hsGo(hsTop()+(dx>0?0:hsMax),false);scrollBy(0,dx*(e.deltaMode===1?32:1))},{passive:false});
+/* arrow keys while the section is pinned */
+addEventListener('keydown',e=>{if(!hsActive()||e.target.closest('input,textarea')||!$('#csm').hidden)return;
+  if(e.key==='ArrowRight'){e.preventDefault();hsStep(1)}else if(e.key==='ArrowLeft'){e.preventDefault();hsStep(-1)}});
+/* buttons */
+$('#hsPrev').addEventListener('click',()=>hsStep(-1));$('#hsNext').addEventListener('click',()=>hsStep(1));
+/* mouse drag */
+{let sx=0,sy=0,down=false,moved=false;
+ track.addEventListener('pointerdown',e=>{if(!hsOn||e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;down=true;moved=false;sx=e.clientX;sy=scrollY});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;track.classList.add('drag')}if(moved)hsGo(sy-dx,false)});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;track.classList.remove('drag');if(moved){const k=ev=>{ev.stopPropagation();ev.preventDefault()};track.addEventListener('click',k,{capture:true,once:true});setTimeout(()=>track.removeEventListener('click',k,true),0)}});
+ track.addEventListener('dragstart',e=>e.preventDefault());}
 function sizeHS(){hsOn=innerWidth>760;if(!hsOn){hs.style.height='';track.style.transform='';return}
   hsMax=Math.max(0,track.scrollWidth-innerWidth);hs.style.height=(innerHeight+hsMax)+'px'}
 /* project viz triggers */
@@ -987,7 +1020,7 @@ function onScroll(){
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
   prog.style.width=(h>0?y/h*100:0)+'%';
   nav.classList.toggle('hide',y>lastY && y>400);lastY=y;
-  if(hsOn){const r=hs.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(hsMax||1)));track.style.transform=`translate3d(${-p*hsMax}px,0,0)`;bar.style.width=(p*100)+'%'}
+  if(hsOn){const r=hs.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(hsMax||1)));track.style.transform=`translate3d(${-p*hsMax}px,0,0)`;bar.style.width=(p*100)+'%';$('#hsPrev').disabled=p<=0.001;$('#hsNext').disabled=p>=0.999}
   {const st=$('#story');if(st){const r=st.getBoundingClientRect();st.style.setProperty('--sp',Math.min(100,Math.max(0,(innerHeight*.6-r.top)/r.height*100))+'%')}}
   if(!RM){const r=at.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.floor(p*words.length*1.05);words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
 }
