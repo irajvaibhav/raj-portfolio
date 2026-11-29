@@ -397,6 +397,17 @@ section{position:relative}
 .csm-panel li::before{content:"→";color:#b07a10;font-weight:700}
 @media (max-width:600px){.cs-nums{grid-template-columns:1fr}.sl{grid-template-columns:100px 1fr 56px}}
 
+.how{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,4.5vw,56px) 0}
+.how-row{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.flow li{position:relative;padding:4px 26px 4px 0;display:flex;flex-direction:column;gap:3px}
+.flow li+li{padding-left:26px;border-left:1px solid var(--line)}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;translate:0 -50%;background:var(--white);color:#b07a10;font-weight:700;font-size:15px;width:18px;text-align:center;z-index:1}
+.flow span{font-family:var(--display);font-weight:800;font-size:13px;color:#b07a10}
+.flow b{font-family:var(--display);font-weight:800;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em;line-height:1.1}
+.flow small{font-size:13.5px;color:var(--mid)}
+@media (max-width:900px){.how-row{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr;row-gap:20px}.flow li:nth-child(3){padding-left:0;border-left:0}.flow li:nth-child(2)::after{display:none}}
+@media (max-width:480px){.flow{grid-template-columns:1fr;row-gap:0}.flow li,.flow li+li{padding:12px 0;border-left:0;border-top:1px solid var(--line)}.flow li:first-child{border-top:0}.flow li::after{display:none}}
 /* ---------- story ---------- */
 .story{list-style:none;margin-top:clamp(48px,6vw,80px);position:relative;border-left:1.5px solid var(--ink);margin-left:6px}
 .story::before{content:"";position:absolute;left:-1.5px;top:0;width:1.5px;height:var(--sp,0%);background:var(--accent);box-shadow:0 0 0 1px var(--accent);transition:height .15s linear}
@@ -528,17 +539,16 @@ section{position:relative}
 </section>
 
 <!-- HOW I WORK -->
-<section class="sec how" id="how">
+<section class="how" id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow reveal" style="margin-bottom:18px">How I work</div><h2 class="reveal">How I<br><span class="serif">work</span></h2></div>
-      <p class="reveal">Four things I try to do on every project, each with an example.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="sn">01</span><h4>Understand who it's for.</h4><p>Before writing code, I try to understand who will use it and what's getting in their way.</p><div class="ev"><small>In practice</small>Saralya's interview flow was built around applicants in tier-3 cities, so speed and parsing Hindi numbers came first.</div></div>
-      <div class="step reveal" style="transition-delay:.08s"><span class="sn">02</span><h4>Agree on a number.</h4><p>I like deciding early how we'll know it worked, so we know when we're done.</p><div class="ev"><small>In practice</small>For the small-model work: response latency and LLM calls per interview.</div></div>
-      <div class="step reveal" style="transition-delay:.16s"><span class="sn">03</span><h4>Build a working version early.</h4><p>I can build a working prototype in React and FastAPI, so we can test it with real people sooner.</p><div class="ev"><small>In practice</small>Nexus and Flexi5 are both live products I built end to end.</div></div>
-      <div class="step reveal" style="transition-delay:.24s"><span class="sn">04</span><h4>Test it and fix the cause.</h4><p>When something goes wrong in testing, I look for the cause instead of a quick patch.</p><div class="ev"><small>In practice</small>Flexi5 was tested with 20–25 people. At Saralya, wrong numbers from the model got rule-based checks instead of just a better prompt.</div></div>
+    <div class="how-row reveal">
+      <div class="eyebrow how-k">How I work</div>
+      <ol class="flow">
+        <li><span>01</span><b>Know the user</b><small>e.g. tier-3 loan applicants</small></li>
+        <li><span>02</span><b>Pick a number</b><small>latency, LLM calls per interview</small></li>
+        <li><span>03</span><b>Build it early</b><small>Nexus and Flexi5, both live</small></li>
+        <li><span>04</span><b>Fix the cause</b><small>rule checks, not just prompts</small></li>
+      </ol>
     </div>
   </div>
 </section>
