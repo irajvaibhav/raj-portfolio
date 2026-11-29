@@ -405,7 +405,10 @@ section{position:relative}
 .ch-b p{font-size:17px;color:#333;max-width:640px}
 @media (max-width:760px){.chap{grid-template-columns:1fr;gap:6px;padding-left:24px}}
 /* ---------- projects ---------- */
-.projects{background:var(--white);border-top:1px solid var(--line)}
+.projects{background:var(--white);border-top:1px solid var(--line);padding:clamp(56px,7vw,90px) 0}
+.pj-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.pj-head a{font-weight:600;font-size:14px;border-bottom:1.5px solid var(--ink)}
+.pj-head a:hover{color:#b07a10;border-color:var(--accent)}
 .pj-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .pj-filter button{padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);font-size:14px;font-weight:600;transition:background .25s,color .25s}
 .pj-filter button i{font-style:normal;opacity:.55;margin-left:4px}
@@ -598,7 +601,7 @@ section{position:relative}
 
         <div class="hs-end">
           <div class="eyebrow">More</div>
-          <h3>Nine more projects, from company challenges to live apps.</h3>
+          <h3>A few more projects below.</h3>
           <a class="btn solid magnetic" style="width:fit-content" href="#projects">See all projects ↓</a>
         </div>
       </div>
@@ -614,13 +617,7 @@ section{position:relative}
 <!-- PROJECTS -->
 <section class="sec projects" id="projects">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow reveal" style="margin-bottom:18px">Projects</div><h2 class="reveal">Other things<br><span class="serif">I've built</span></h2></div>
-      <p class="reveal">Challenge entries, prototypes and live apps. For each one, the call I'd point to.</p>
-    </div>
-    <div class="pj-filter reveal" role="group" aria-label="Filter projects">
-      <button type="button" class="on" data-f="all" aria-pressed="true">All <i>9</i></button><button type="button" data-f="live" aria-pressed="false">Live <i>4</i></button><button type="button" data-f="challenge" aria-pressed="false">Challenges <i>2</i></button><button type="button" data-f="proto" aria-pressed="false">Prototypes <i>3</i></button>
-    </div>
+    <div class="pj-head reveal"><div class="eyebrow">More projects</div><a href="https://github.com/irajvaibhav" target="_blank" rel="noopener">All projects on GitHub ↗</a></div>
     <div class="pj-grid" id="pjGrid">
       <article class="pj reveal" data-cat="challenge">
         <div class="pj-top"><span class="mono">PW</span><span class="st st-challenge">Challenge entry</span></div>
@@ -646,56 +643,8 @@ section{position:relative}
         <div class="chips"><span class="chip">Python</span><span class="chip">Gemini</span><span class="chip">Search</span></div>
         <div class="pj-links"><a href="https://irajvaibhav.github.io/composio_research_agent/" target="_blank" rel="noopener">Case study ↗</a><a href="https://github.com/irajvaibhav/composio_research_agent" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="pj reveal" data-cat="proto">
-        <div class="pj-top"><span class="mono">EM</span><span class="st st-proto">Prototype</span></div>
-        <h3>Exam Answer Mapper</h3>
-        <p>Teachers upload a question paper and a handwritten answer sheet; it matches answers to questions and suggests marks.</p>
-        <div class="call"><small>The call</small>Anything the model isn't sure about goes to a "Needs review" tray for the teacher, and the score summary uses numbers worked out in code, not by the model.</div>
-        <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Gemini</span></div>
-        <div class="pj-links"><a href="https://github.com/irajvaibhav/exam_answer_mapper" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="pj reveal" data-cat="proto">
-        <div class="pj-top"><span class="mono">FF</span><span class="st st-proto">Prototype</span></div>
-        <h3>FitFlow</h3>
-        <p>Turns daily chats between fitness coaches and clients into a dashboard of sleep, food, symptoms and next steps.</p>
-        <div class="call"><small>The call</small>Every finding is labelled as confirmed, client-reported, AI guess or missing, so the coach knows what to trust. Coaches can approve, edit or reject each one.</div>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">OpenAI</span><span class="chip">JavaScript</span></div>
-        <div class="pj-links"><a href="https://github.com/irajvaibhav/client-intelligence-dashboard" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="pj reveal" data-cat="challenge">
-        <div class="pj-top"><span class="mono">HR</span><span class="st st-challenge">Challenge entry</span></div>
-        <h3>Hiver Reply Assistant</h3>
-        <p>Drafts replies to customer support emails using similar past tickets, then scores how good each reply is.</p>
-        <div class="call"><small>The call</small>Replies are graded by an LLM on completeness, tone and accuracy, because word-match scores like BLEU mark down good replies that use different words.</div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Gemini</span></div>
-        <div class="pj-links"><a href="https://github.com/irajvaibhav/hiver_challenge" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="pj reveal" data-cat="proto">
-        <div class="pj-top"><span class="mono">JO</span><span class="st st-proto">Pre-launch</span></div>
-        <h3>Jodi</h3>
-        <p>An astrology-based dating app for Android, with matching, chat and daily AI-written prompts.</p>
-        <div class="call"><small>The call</small>Built an admin view with a report queue and funnel metrics before launch, so safety and drop-off can be watched from day one.</div>
-        <div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
-        <div class="pj-links"><a href="https://github.com/irajvaibhav/JODI" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="pj reveal" data-cat="live">
-        <div class="pj-top"><span class="mono">LW</span><span class="st st-live">Live</span></div>
-        <h3>LoanWatch</h3>
-        <p>Scores microfinance borrowers every night for default risk, so lenders know whom to follow up with first.</p>
-        <div class="call"><small>The call</small>Used a rule-based engine, so it's clear why a borrower was flagged.</div>
-        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">MySQL</span><span class="chip">Redis</span></div>
-        <div class="pj-links"><a href="https://loanwatch-production.up.railway.app" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/irajvaibhav/LoanWatch" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="pj reveal" data-cat="live">
-        <div class="pj-top"><span class="mono">GG</span><span class="st st-live">Live</span></div>
-        <h3>GolfGive</h3>
-        <p>Golfers subscribe, log their scores and enter a monthly prize draw, with part of every subscription going to a charity they pick.</p>
-        <div class="call"><small>The call</small>Better scores earn more draw entries, which gives people a reason to keep logging rounds.</div>
-        <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip">Groq</span></div>
-        <div class="pj-links"><a href="https://golf-charity-platform-phi-two.vercel.app/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/irajvaibhav/golf-charity-platform" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
     </div>
-    <p class="pj-more reveal">Also on GitHub: GoStart, DevPulse, TailorTalk, Grid07 and more. Currently building Infralens, a RAG tool for developers. <a href="https://github.com/irajvaibhav" target="_blank" rel="noopener">See everything on GitHub ↗</a></p>
+    <p class="pj-more reveal">Also built: Exam Answer Mapper, FitFlow, LoanWatch and GolfGive. Currently building Infralens, a RAG tool for developers.</p>
   </div>
 </section>
 
